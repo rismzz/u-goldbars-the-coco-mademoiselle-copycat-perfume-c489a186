@@ -64,12 +64,39 @@ Gate: /output/entry.txt UTF-8, 1–800 karakter.
 - About terverifikasi: description + homepage bounty +
   topics makefun, ai-agents, bounties, growth (homepage sempat null
   via `gh repo edit`, diperbaiki via `gh api PATCH`, terverifikasi).
-- Commit HEAD final (termasuk STATUS.md ini): LIHAT `git log` —
-  dicatat di bawah setelah bundle.
+- Commit HEAD final (termasuk STATUS.md ini):
+  e7d2d45f12df90a63c6ceb32bb775a9b3f2a0463 (= remote HEAD, terverifikasi
+  via git ls-remote). Commit kode: a96817d1edef5b37030cdb268b5fc0e75f790418.
 
 ## Bundle + kit check (kit segar, diunduh 13 Des 08:24 WIB)
 
-- (diisi setelah bundle)
+- Bundle: bundle.tar.gz, sha256
+  f4d2dcbab7c5e037149e9cdc68e78a74e71dcbf5e656692008461edcf2e86a05
+  (99.309 byte). Bundle --no-discover --session <sesi worker ini>
+  --system-prompt ~/workspace/system/system_prompt.md
+  --prompt-origin other --prompt-file /tmp/prompt-coco.txt
+  --prompt-via "main Muse chat" --harness muse-app --provider meta
+  --model muse-spark-1.3 --effort default --mcp none.
+  CATATAN: --parent-session sesi agen utama (87f320fc) tidak dipakai —
+  pola BR540: sesi worker ini dimulai scheduler (cron), bukan
+  subagent.spawn dari main chat, jadi prompt ditandai other via
+  main Muse chat.
+- Kit check: **14 passed, 1 failed, 5 skipped, 5 at-submission**.
+  PASS: competition_open, snapshot, license_osi, entrypoint,
+  repo_readme, transcripts_present, transcripts_recorded,
+  thinking_wellformed, thinking_in_window, thinking_reproduces
+  (69,9%, 79/113 baris, main.py 29 authored lines),
+  thinking_turns (22), thinking_revised (2 messages),
+  transcripts_run_record, thinking_own_work.
+  FAIL: thinking_priced — bundle membawa 0 usage rows (sesi Muse app
+  tidak merekam usage di file sesi). Ini pola lama: **agen utama
+  harus re-bundle dengan usage rows** (SELECT muse.db + --muse-usage)
+  sebelum submit.
+  At-submission (bukan gagal; diverifikasi manual di atas): repo_public
+  (PUBLIC terverifikasi), repo_owner (.makefun/owner.json sudah di
+  commit), repo_created_after_open (dibuat 01:25:41Z, setelah buka
+  00:26:06Z), commit_in_repo (HEAD = remote HEAD), duplicate_snapshot
+  (resep orisinal, ditulis segar).
 
 ## Yang masih harus dilakukan agen utama
 
