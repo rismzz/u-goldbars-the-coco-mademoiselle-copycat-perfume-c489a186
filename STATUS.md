@@ -64,9 +64,13 @@ Gate: /output/entry.txt UTF-8, 1–800 karakter.
 - About terverifikasi: description + homepage bounty +
   topics makefun, ai-agents, bounties, growth (homepage sempat null
   via `gh repo edit`, diperbaiki via `gh api PATCH`, terverifikasi).
-- Commit HEAD final (termasuk STATUS.md ini):
-  e7d2d45f12df90a63c6ceb32bb775a9b3f2a0463 (= remote HEAD, terverifikasi
-  via git ls-remote). Commit kode: a96817d1edef5b37030cdb268b5fc0e75f790418.
+- Commit HEAD saat kit check (termasuk STATUS.md ini):
+  e7d2d45f12df90a63c6ceb32bb775a9b3f2a0463 (= remote HEAD saat itu,
+  terverifikasi via git ls-remote). Commit kode:
+  a96817d1edef5b37030cdb268b5fc0e75f790418. Commit HEAD final setelah
+  pembaruan STATUS.md ini: de4ae34591fc6e269658804a3b088871e2565587
+  (hanya STATUS.md yang berubah; kode sama dengan yang di-kit-check).
+  Submit pakai local+remote HEAD final.
 
 ## Bundle + kit check (kit segar, diunduh 13 Des 08:24 WIB)
 
